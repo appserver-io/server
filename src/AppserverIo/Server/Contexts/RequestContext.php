@@ -40,6 +40,13 @@ use AppserverIo\Server\Exceptions\ServerException;
  */
 class RequestContext implements RequestContextInterface
 {
+
+    /**
+     * The server config.
+     *
+     * @var mixed
+     */
+    protected $serverConfig;
     // use traits for server-, env- and module var functionality
     use ServerVarsArrayTrait, ModuleVarsArrayTrait, EnvVarsArrayTrait;
 

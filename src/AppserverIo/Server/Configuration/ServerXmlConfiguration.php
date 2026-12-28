@@ -36,6 +36,55 @@ class ServerXmlConfiguration implements ServerConfigurationInterface
 {
 
     /**
+     * The analytics.
+     *
+     * @var mixed
+     */
+    protected $analytics;
+
+    /**
+     * The modules.
+     *
+     * @var mixed
+     */
+    protected $modules;
+
+    /**
+     * The connection handlers.
+     *
+     * @var mixed
+     */
+    protected $connectionHandlers;
+
+    /**
+     * The virtual hosts.
+     *
+     * @var mixed
+     */
+    protected $virtualHosts;
+
+    /**
+     * The authentications.
+     *
+     * @var mixed
+     */
+    protected $authentications;
+
+    /**
+     * The accesses.
+     *
+     * @var mixed
+     */
+    protected $accesses;
+
+    /**
+     * The certificates.
+     *
+     * @var mixed
+     */
+    protected $certificates;
+
+    /**
      * The configured rewrite rules
      *
      * @var array
@@ -955,7 +1004,7 @@ class ServerXmlConfiguration implements ServerConfigurationInterface
      */
     public function getAutoIndex()
     {
-        return (boolean)$this->autoIndex;
+        return (bool)$this->autoIndex;
     }
 
     /**

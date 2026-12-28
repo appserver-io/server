@@ -33,6 +33,20 @@ use AppserverIo\Server\Interfaces\ServerConfigurationInterface;
  */
 class ServerJsonConfiguration implements ServerConfigurationInterface
 {
+
+    /**
+     * The headers.
+     *
+     * @var mixed
+     */
+    protected $headers;
+
+    /**
+     * The certificates.
+     *
+     * @var mixed
+     */
+    protected $certificates;
     /**
      * Holds raw data instance
      *
@@ -194,7 +208,7 @@ class ServerJsonConfiguration implements ServerConfigurationInterface
      */
     public function getFlags()
     {
-        return $this->data->flags;
+        return $this->data->flags ?? null;
     }
 
     /**
@@ -244,7 +258,7 @@ class ServerJsonConfiguration implements ServerConfigurationInterface
      */
     public function getErrorsPageTemplatePath()
     {
-        return $this->data->errorsPageTemplatePath;
+        return $this->data->errorsPageTemplatePath ?? null;
     }
 
     /**
@@ -254,7 +268,7 @@ class ServerJsonConfiguration implements ServerConfigurationInterface
      */
     public function getWelcomePageTemplatePath()
     {
-        return $this->data->welcomePageTemplatePath;
+        return $this->data->welcomePageTemplatePath ?? null;
     }
 
     /**
@@ -264,7 +278,7 @@ class ServerJsonConfiguration implements ServerConfigurationInterface
      */
     public function getAutoIndexTemplatePath()
     {
-        return $this->data->autoIndexTemplatePath;
+        return $this->data->autoIndexTemplatePath ?? null;
     }
 
     /**
@@ -304,7 +318,7 @@ class ServerJsonConfiguration implements ServerConfigurationInterface
      */
     public function getAutoIndex()
     {
-        return (boolean)$this->data->autoIndex;
+        return (bool)$this->data->autoIndex;
     }
 
     /**
@@ -475,7 +489,7 @@ class ServerJsonConfiguration implements ServerConfigurationInterface
      */
     public function getCertPath()
     {
-        return $this->data->certPath;
+        return $this->data->certPath ?? null;
     }
 
     /**
@@ -485,7 +499,7 @@ class ServerJsonConfiguration implements ServerConfigurationInterface
      */
     public function getPassphrase()
     {
-        return $this->data->passphrase;
+        return $this->data->passphrase ?? null;
     }
 
     /**
@@ -869,7 +883,7 @@ class ServerJsonConfiguration implements ServerConfigurationInterface
             foreach ($data->rewriteMaps as $rewriteMap) {
                 // Build up the array entry
                 $rewriteMaps[$rewriteMap->type] = array(
-                    'params' => (array)$rewriteMap->params
+                    'params' => (array)($rewriteMap->params ?? array())
                 );
             }
         }
@@ -883,7 +897,7 @@ class ServerJsonConfiguration implements ServerConfigurationInterface
      */
     public function getDhParamPath()
     {
-        return $this->data->dhParamPath;
+        return $this->data->dhParamPath ?? null;
     }
 
     /**
@@ -893,7 +907,7 @@ class ServerJsonConfiguration implements ServerConfigurationInterface
      */
     public function getPrivateKeyPath()
     {
-        return $this->data->privateKeyPath;
+        return $this->data->privateKeyPath ?? null;
     }
 
     /**
@@ -903,7 +917,7 @@ class ServerJsonConfiguration implements ServerConfigurationInterface
      */
     public function getCryptoMethod()
     {
-        return $this->data->cryptoMethod;
+        return $this->data->cryptoMethod ?? null;
     }
 
     /**
@@ -913,7 +927,7 @@ class ServerJsonConfiguration implements ServerConfigurationInterface
      */
     public function getPeerName()
     {
-        return $this->data->peerName;
+        return $this->data->peerName ?? null;
     }
 
     /**
@@ -923,7 +937,7 @@ class ServerJsonConfiguration implements ServerConfigurationInterface
      */
     public function getVerifyPeer()
     {
-        return (boolean)$this->data->verifyPeer;
+        return (bool)$this->data->verifyPeer;
     }
 
     /**
@@ -933,7 +947,7 @@ class ServerJsonConfiguration implements ServerConfigurationInterface
      */
     public function getVerifyPeerName()
     {
-        return (boolean)$this->data->verifyPeerName;
+        return (bool)$this->data->verifyPeerName;
     }
 
     /**
@@ -943,7 +957,7 @@ class ServerJsonConfiguration implements ServerConfigurationInterface
      */
     public function getDisableCompression()
     {
-        return (boolean)$this->data->disableCompression;
+        return (bool)$this->data->disableCompression;
     }
 
     /**
@@ -953,7 +967,7 @@ class ServerJsonConfiguration implements ServerConfigurationInterface
      */
     public function getAllowSelfSigned()
     {
-        return (boolean)$this->data->allowSelfSigned;
+        return (bool)$this->data->allowSelfSigned;
     }
 
     /**
@@ -963,7 +977,7 @@ class ServerJsonConfiguration implements ServerConfigurationInterface
      */
     public function getHonorCipherOrder()
     {
-        return (boolean)$this->data->honorCipherOrder;
+        return (bool)$this->data->honorCipherOrder;
     }
 
     /**
@@ -973,7 +987,7 @@ class ServerJsonConfiguration implements ServerConfigurationInterface
      */
     public function getEcdhCurve()
     {
-        return $this->data->ecdhCurve;
+        return $this->data->ecdhCurve ?? null;
     }
 
     /**
@@ -983,7 +997,7 @@ class ServerJsonConfiguration implements ServerConfigurationInterface
      */
     public function getSingleEcdhUse()
     {
-        return (boolean)$this->data->singleEcdhUse;
+        return (bool)$this->data->singleEcdhUse;
     }
 
     /**
@@ -993,7 +1007,7 @@ class ServerJsonConfiguration implements ServerConfigurationInterface
      */
     public function getSingleDhUse()
     {
-        return (boolean)$this->data->singleDhUse;
+        return (bool)$this->data->singleDhUse;
     }
 
     /**
@@ -1005,6 +1019,6 @@ class ServerJsonConfiguration implements ServerConfigurationInterface
      */
     public function getCiphers()
     {
-        return $this->data->ciphers;
+        return $this->data->ciphers ?? null;
     }
 }

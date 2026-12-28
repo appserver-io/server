@@ -33,6 +33,13 @@ use AppserverIo\Server\Interfaces\UpstreamConfigurationInterface;
  */
 class UpstreamXmlConfiguration implements UpstreamConfigurationInterface
 {
+
+    /**
+     * The channel.
+     *
+     * @var mixed
+     */
+    protected $channel;
     /**
      * Holds the name of the upstream node
      *

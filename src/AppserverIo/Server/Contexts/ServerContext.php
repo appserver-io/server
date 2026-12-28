@@ -35,6 +35,13 @@ use AppserverIo\Server\Interfaces\ServerContextInterface;
  */
 class ServerContext implements ServerContextInterface
 {
+
+    /**
+     * The stream context.
+     *
+     * @var mixed
+     */
+    protected $streamContext;
     /**
      * Optionally Holds an container implementation of third party environment.
      * So every mod depending on his environment can use this as a container to transfer environment specific stuff.

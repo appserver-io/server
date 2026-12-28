@@ -260,7 +260,7 @@ class ThreadWorker extends \Thread implements WorkerInterface
 
                 }
             }
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             // log error
             $serverContext->getLogger()->error($e->__toString());
         }
@@ -280,7 +280,7 @@ class ThreadWorker extends \Thread implements WorkerInterface
     {
         // check if there was a fatal error caused shutdown
         $lastError = error_get_last();
-        if ($lastError['type'] === E_ERROR || $lastError['type'] === E_USER_ERROR) {
+        if ($lastError && ($lastError['type'] === E_ERROR || $lastError['type'] === E_USER_ERROR)) {
             // log error
             $this->getServerContext()->getLogger()->error($lastError['message']);
         }

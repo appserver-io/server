@@ -35,6 +35,13 @@ class ModuleJsonConfiguration implements ModuleConfigurationInterface
 {
 
     /**
+     * The type.
+     *
+     * @var mixed
+     */
+    protected $type;
+
+    /**
      * Holds raw data instance
      *
      * @var \stdClass
@@ -58,7 +65,7 @@ class ModuleJsonConfiguration implements ModuleConfigurationInterface
 
         // prepare properties
         $this->type = $node->type;
-        $this->params = $node->params;
+        $this->params = $node->params ?? null;
     }
 
     /**

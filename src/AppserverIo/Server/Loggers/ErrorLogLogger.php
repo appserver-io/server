@@ -41,7 +41,7 @@ class ErrorLogLogger extends DummyLogger
      *
      * @return null
      */
-    public function log($level, $message, array $context = array())
+    public function log($level, $message, array $context = array()): void
     {
 
         // check the log level
