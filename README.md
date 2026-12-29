@@ -3,9 +3,7 @@
 [![Latest Stable Version](https://img.shields.io/packagist/v/appserver-io/server.svg?style=flat-square)](https://packagist.org/packages/appserver-io/server) 
  [![Total Downloads](https://img.shields.io/packagist/dt/appserver-io/server.svg?style=flat-square)](https://packagist.org/packages/appserver-io/server)
  [![License](https://img.shields.io/packagist/l/appserver-io/server.svg?style=flat-square)](https://packagist.org/packages/appserver-io/server)
- [![Build Status](https://img.shields.io/travis/appserver-io/server/master.svg?style=flat-square)](http://travis-ci.org/appserver-io/server)
- [![Scrutinizer Code Quality](https://img.shields.io/scrutinizer/g/appserver-io/server/master.svg?style=flat-square)](https://scrutinizer-ci.com/g/appserver-io/server/?branch=master)
- [![Code Coverage](https://img.shields.io/scrutinizer/coverage/g/appserver-io/server/master.svg?style=flat-square)](https://scrutinizer-ci.com/g/appserver-io/server/?branch=master)
+ [![Tests](https://github.com/appserver-io/server/actions/workflows/tests.yml/badge.svg)](https://github.com/appserver-io/server/actions/workflows/tests.yml)
 
 ## Introduction
 A multithreaded server daemon framework.
