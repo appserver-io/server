@@ -34,7 +34,7 @@ use AppserverIo\Server\Contexts\RequestContext;
  * @link      https://github.com/techdivision/TechDivision_Http
  * @link      http://www.appserver.io
  */
-class RequestContextTest extends \PHPUnit_Framework_TestCase
+class RequestContextTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -49,7 +49,7 @@ class RequestContextTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         $this->requestContext = new RequestContext();
     }

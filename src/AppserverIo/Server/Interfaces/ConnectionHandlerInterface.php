@@ -42,7 +42,7 @@ interface ConnectionHandlerInterface
      *
      * @return void
      */
-    public function init(ServerContextInterface $serverContext, array $params = null);
+    public function init(ServerContextInterface $serverContext, ?array $params = null);
 
     /**
      * Handles the connection with the connected client in a proper way the given

@@ -53,7 +53,7 @@ class MultiThreadedServer extends \Thread implements ServerInterface
      *
      * @var \AppserverIo\Server\Dictionaries\ServerStateKeys
      */
-    protected $serverState;
+    public $serverState;
 
     /**
      * Constructs the server instance
@@ -142,6 +142,9 @@ class MultiThreadedServer extends \Thread implements ServerInterface
             $profileLogger->appendThreadContext($serverName);
         }
 
+        // initialize the server connection
+        $serverConnection = null;
+
         // init logger
         $logger = $serverContext->getLogger();
         $logger->debug(
@@ -209,7 +212,7 @@ class MultiThreadedServer extends \Thread implements ServerInterface
                     // validation checks are made there and we want the server started in case of invalid ssl context
                     try {
                         $streamContext->addSniServerCert($certificate['domain'], $certificate['certPath']);
-                    } catch (\Exception $e) {
+                    } catch (\Throwable $e) {
                         // log exception message
                         $logger->error($e->getMessage());
                     }
@@ -397,9 +400,9 @@ class MultiThreadedServer extends \Thread implements ServerInterface
                 }
             }
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             // log error message
-            $logger->error($e->getMessage());
+            $logger->error($e->__toString());
         }
 
         // close the server sockets if opened before
@@ -471,7 +474,7 @@ class MultiThreadedServer extends \Thread implements ServerInterface
     {
         // check if there was a fatal error caused shutdown
         $lastError = error_get_last();
-        if ($lastError['type'] === E_ERROR || $lastError['type'] === E_USER_ERROR) {
+        if ($lastError && ($lastError['type'] === E_ERROR || $lastError['type'] === E_USER_ERROR)) {
             // log error
             $this->getServerContext()->getLogger()->error($lastError['message']);
         }
@@ -480,11 +483,11 @@ class MultiThreadedServer extends \Thread implements ServerInterface
     /**
      * Writes the passed exception stack trace to the system logger.
      *
-     * @param \Exception $e The exception to be handled
+     * @param \Throwable $e The exception to be handled
      *
      * @return void
      */
-    public function handleException(\Exception $e)
+    public function handleException(\Throwable $e)
     {
         $this->getServerContext()->getLogger()->error($e->__toString());
     }

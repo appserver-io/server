@@ -50,7 +50,13 @@ class Standalone
         // defines the server basedir
         define('SERVER_BASEDIR', $baseDir);
         // defines the autoloader to use within the server standalone process
-        define('SERVER_AUTOLOADER', $autoloaderFile);
+        if (is_null($autoloaderFile)) {
+            define('SERVER_AUTOLOADER', null);
+        } else {
+            // the threads have to register the class loader on their own
+            define('STANDALONE_AUTOLOADER', $autoloaderFile);
+            define('SERVER_AUTOLOADER', dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . 'autoloader.php');
+        }
         // check if user defined configuration is passed via argv
         if (!is_null($configFile)) {
             define('SERVER_CONFIGFILE', $configFile);
@@ -69,11 +75,8 @@ class Standalone
         if (!PHP_ZTS) {
             die('This php build is not thread safe. Please recompile with option --enable-maintainer-zts' . PHP_EOL);
         }
-        if (version_compare(PHP_VERSION, '7.0.0', '<') && !extension_loaded('appserver')) {
-            die('Required php extension "appserver" not found. See https://github.com/techdivision/php-ext-appserver' . PHP_EOL);
-        }
-        if (!extension_loaded('pthreads')) {
-            die('Required php extension "pthreads" not found. See https://github.com/krakjoe/pthreads' . PHP_EOL);
+        if (!extension_loaded('fhreads')) {
+            die('Required php extension "fhreads" not found.' . PHP_EOL);
         }
         if (!is_file(SERVER_CONFIGFILE)) {
             die('Configuration file not exists "' . SERVER_CONFIGFILE . '"'. PHP_EOL);
@@ -123,13 +126,13 @@ class Standalone
             foreach ($loggerConfig->getHandlers() as $handlerType => $handlerData) {
                 // create handler
                 $handlerTypeClass = new \ReflectionClass($handlerType);
-                $handler = $handlerTypeClass->newInstanceArgs($handlerData["params"]);
+                $handler = $handlerTypeClass->newInstanceArgs(array_values($handlerData["params"]));
                 if (isset($handlerData['formatter'])) {
                     $formatterData = $handlerData['formatter'];
                     $formatterType = $formatterData['type'];
                     // create formatter
                     $formatterClass = new \ReflectionClass($formatterType);
-                    $formatter = $formatterClass->newInstanceArgs($formatterData['params']);
+                    $formatter = $formatterClass->newInstanceArgs(array_values($formatterData['params']));
                     // set formatter to logger
                     $handler->setFormatter($formatter);
                 }

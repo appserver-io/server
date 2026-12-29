@@ -10,30 +10,33 @@
 		"framework",
 		"multithreading"
 	],
-	"authors" : [{
+	"authors" : [
+		{
 			"name" : "Johann Zelger",
 			"email" : "jz@appserver.io",
 			"homepage" : "http://www.appserver.io",
 			"role" : "Developer"
-		}, {
+		},
+		{
 			"name" : "Tim Wagner",
 			"email" : "tw@appserver.io",
 			"homepage" : "http://www.appserver.io",
 			"role" : "Developer"
-		}, {
-            "name" : "Bernhard Wick",
-            "email" : "bw@appserver.io",
-            "homepage" : "http://www.appserver.io",
-            "role" : "Developer"
-        }
+		},
+		{
+			"name" : "Bernhard Wick",
+			"email" : "bw@appserver.io",
+			"homepage" : "http://www.appserver.io",
+			"role" : "Developer"
+		}
 	],
 	"require" : {
-		"php" : ">=5.4.0",
-        "appserver-io/logger" : "~2.0",
-        "appserver-io-psr/socket" : "~1.0"
+		"php" : ">=8.2",
+		"appserver-io/logger" : "^3.0",
+		"appserver-io-psr/socket" : "^2.0"
 	},
 	"require-dev" : {
-		"appserver-io/build" : "~1.0"
+		"phpunit/phpunit" : "^10.5"
 	},
 	"autoload" : {
 		"psr-0" : {

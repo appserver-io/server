@@ -119,7 +119,7 @@ class ServerUtil
             default:
                 // all other can go the same way
                 if (settype($value, $type) === false) {
-                    throw new \Exception(sprintf('Can\'t cast %s to %s', $value, type));
+                    throw new \Exception(sprintf('Can\'t cast %s to %s', $value, $type));
                 }
         }
 

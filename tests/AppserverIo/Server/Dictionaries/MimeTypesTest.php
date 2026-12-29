@@ -31,7 +31,7 @@ namespace AppserverIo\Server\Dictionaries;
  * @link      https://github.com/techdivision/TechDivision_Http
  * @link      http://www.appserver.io
  */
-class MimeTypesTest extends \PHPUnit_Framework_TestCase
+class MimeTypesTest extends \PHPUnit\Framework\TestCase
 {
 
     /**

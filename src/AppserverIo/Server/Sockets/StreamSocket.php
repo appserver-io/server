@@ -195,6 +195,10 @@ class StreamSocket implements SocketInterface
      */
     public function readLine($readLength = 1024, $receiveTimeout = null)
     {
+        // query whether the connection has been closed already
+        if (!is_resource($this->getConnectionResource())) {
+            throw new SocketReadException();
+        }
         if ($receiveTimeout) {
             // set timeout for read data fom client
             @stream_set_timeout($this->getConnectionResource(), $receiveTimeout);
@@ -227,6 +231,10 @@ class StreamSocket implements SocketInterface
      */
     public function read($readLength = 1024, $receiveTimeout = null)
     {
+        // query whether the connection has been closed already
+        if (!is_resource($this->getConnectionResource())) {
+            throw new SocketReadException();
+        }
         if ($receiveTimeout) {
             // set timeout for read data fom client
             @stream_set_timeout($this->getConnectionResource(), $receiveTimeout);
@@ -254,7 +262,7 @@ class StreamSocket implements SocketInterface
      */
     public function write($message)
     {
-        return @fwrite($this->getConnectionResource(), $message, strlen($message));
+        return is_resource($this->getConnectionResource()) ? @fwrite($this->getConnectionResource(), $message, strlen($message)) : false;
     }
 
     /**
@@ -275,7 +283,7 @@ class StreamSocket implements SocketInterface
         $peername = '';
 
         // receive the data from the socket
-        $buffer = stream_socket_recvfrom($this->getConnectionResource(), $length, $flags, $peername);
+        $buffer = stream_socket_recvfrom($this->getConnectionResource(), $length, (int) $flags, $peername);
 
         // check if receiving the data has been succeeded
         if ($buffer === false) {
@@ -303,7 +311,7 @@ class StreamSocket implements SocketInterface
      */
     public function sendTo($message, $flags = 0)
     {
-        return @stream_socket_sendto($this->getConnectionResource(), $message, 0, $this->getPeername());
+        return is_resource($this->getConnectionResource()) === false ? false : @stream_socket_sendto($this->getConnectionResource(), $message, 0, $this->getPeername());
     }
 
     /**
@@ -315,6 +323,10 @@ class StreamSocket implements SocketInterface
      */
     public function copyStream($sourceResource)
     {
+        // query whether the connection or the source has been closed already
+        if (!is_resource($this->getConnectionResource()) || !is_resource($sourceResource)) {
+            return false;
+        }
         // first try to rewind source resource stream
         @rewind($sourceResource);
         // call internal stream copy function
@@ -342,7 +354,7 @@ class StreamSocket implements SocketInterface
      */
     public function getStatus()
     {
-        return @socket_get_status($this->getConnectionResource());
+        return is_resource($this->getConnectionResource()) ? @socket_get_status($this->getConnectionResource()) : false;
     }
 
     /**
@@ -352,7 +364,7 @@ class StreamSocket implements SocketInterface
      */
     public function getMetaInfo()
     {
-        return @stream_get_meta_data($this->getConnectionResource());
+        return is_resource($this->getConnectionResource()) ? @stream_get_meta_data($this->getConnectionResource()) : false;
     }
 
     /**

@@ -1,3 +1,17 @@
+# Version 11.0.0
+
+## Bugfixes
+
+* Optional settings may be missing in a JSON configuration
+
+## Features
+
+* Compatibility with PHP 8 (requires at least 8.2)
+* Every thread registers the autoloader of Composer itself, see src/autoloader.php
+* Compatibility with the extension fhreads
+* Declare all properties
+* Switch unit tests to PHPUnit 10.5
+
 # Version 10.0.1
 
 ## Bugfixes

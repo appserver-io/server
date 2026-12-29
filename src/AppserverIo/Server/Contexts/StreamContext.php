@@ -23,8 +23,19 @@ namespace AppserverIo\Server\Contexts;
 use AppserverIo\Server\Exceptions\ServerException;
 use AppserverIo\Server\Interfaces\StreamContextInterface;
 
+/**
+ * Holds the options only, as a resource can't be passed to another thread.
+ */
 class StreamContext implements StreamContextInterface
 {
+
+    /**
+     * The options of the stream context.
+     *
+     * @var array
+     */
+    protected $options = array();
+
     /**
      * Constructs the stream context object
      *
@@ -32,8 +43,7 @@ class StreamContext implements StreamContextInterface
      */
     public function __construct(array $defaultOptions = array())
     {
-        // setup internal php resource
-        $this->resource = stream_context_create($defaultOptions);
+        $this->options = $defaultOptions;
     }
     
     /**
@@ -47,7 +57,8 @@ class StreamContext implements StreamContextInterface
      */
     public function setOption($wrapper, $option, $value)
     {
-        return stream_context_set_option($this->getResource(), $wrapper, $option, $value);
+        $this->options[$wrapper][$option] = $value;
+        return true;
     }
     
     /**
@@ -60,12 +71,7 @@ class StreamContext implements StreamContextInterface
      */
     public function getOption($wrapper, $option)
     {
-        $value = null;
-        $options = stream_context_get_options($this->getResource());
-        if (isset($options[$wrapper][$option])) {
-            $value = $options[$wrapper][$option];
-        }
-        return $value;
+        return isset($this->options[$wrapper][$option]) ? $this->options[$wrapper][$option] : null;
     }
     
     /**
@@ -75,7 +81,7 @@ class StreamContext implements StreamContextInterface
      */
     public function getOptions()
     {
-        return stream_context_get_options($this->getResource());
+        return $this->options;
     }
     
     /**
@@ -128,12 +134,12 @@ class StreamContext implements StreamContextInterface
     }
 
     /**
-     * Returns the internal php stream context resource for php stream usage compatibility
+     * Returns a new php stream context resource with the options, to be used in the calling thread only
      *
      * @return resource
      */
     public function getResource()
     {
-        return $this->resource;
+        return stream_context_create($this->options);
     }
 }
